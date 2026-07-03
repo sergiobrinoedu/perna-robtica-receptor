@@ -1,21 +1,32 @@
 radio.onReceivedNumber(function (receivedNumber) {
-    motor_velocidade = receivedNumber
-    if (motor_velocidade >= 0) {
-        andar_frente()
+	
+})
+radio.onReceivedString(function (receivedString) {
+    if (receivedString == "esquerda") {
+        SuperBit.MotorRun(SuperBit.enMotors.M1, 43)
+        basic.pause(100)
+        SuperBit.MotorRun(SuperBit.enMotors.M1, 0)
+    }
+    if (receivedString == "direita") {
+        SuperBit.MotorRun(SuperBit.enMotors.M1, -43)
+        basic.pause(100)
+        SuperBit.MotorRun(SuperBit.enMotors.M1, 0)
+    }
+    if (receivedString == "cima") {
+        SuperBit.Servo(SuperBit.enServo.S1, 142)
+        basic.pause(100)
+        SuperBit.Servo(SuperBit.enServo.S1, 0)
+    }
+    if (receivedString == "baixo") {
+        SuperBit.Servo(SuperBit.enServo.S1, -142)
+        basic.pause(100)
+        SuperBit.Servo(SuperBit.enServo.S1, 0)
     } else {
-        andar_tras()
+        SuperBit.Servo(SuperBit.enServo.S1, 0)
     }
 })
-function andar_tras () {
-    SuperBit.Servo(SuperBit.enServo.S1, motor_velocidade)
-    basic.pause(200)
-}
-function andar_frente () {
-    SuperBit.Servo(SuperBit.enServo.S1, motor_velocidade)
-    basic.pause(200)
-}
-let motor_velocidade = 0
 radio.setGroup(1)
+basic.showString("Iniciando....")
 basic.forever(function () {
 	
 })
